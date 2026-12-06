@@ -1,0 +1,1150 @@
+/* =====================================================================
+   estilo.css  |  McQueen Motors
+   ---------------------------------------------------------------------
+   Organização do arquivo:
+   1. Variáveis (cores, medidas)        7. Cards de veículo
+   2. Reset e base                      8. Páginas específicas
+   3. Utilitários (container, grades)   9. Formulários e mensagens
+   4. Botões                           10. Rodapé
+   5. Cabeçalho e menu                 11. RESPONSIVIDADE (media queries)
+   6. Hero e seções
+
+   MOBILE-FIRST: o CSS "normal" é pensado para o CELULAR.
+   No final, as media queries (min-width) acrescentam ajustes para
+   telas maiores (tablet e computador).
+
+   UNIDADES: "rem" é relativa ao tamanho da fonte da página (1rem = 16px
+   por padrão). Usar rem em vez de px faz o site respeitar o tamanho de
+   fonte que o usuário configurou no navegador.
+   ===================================================================== */
+
+
+/* ============== 1. VARIÁVEIS =========================================
+   Variáveis CSS (custom properties) ficam no :root e são usadas com
+   var(--nome). Para mudar a cor principal do site inteiro, basta
+   alterar --cor-primaria aqui. */
+:root {
+  --cor-fundo: #0e0e11;
+  --cor-fundo-2: #141418;
+  --cor-superficie: #1a1a1f;
+  --cor-borda: #2a2a31;
+  --cor-texto: #f4f4f5;
+  --cor-texto-suave: #a1a1aa;
+  --cor-primaria: #e11d48;
+  --cor-primaria-escura: #be123c;
+  --cor-sucesso: #22c55e;
+  --cor-alerta: #f59e0b;
+  --cor-whatsapp: #16a34a;
+
+  --raio: 0.75rem;            /* arredondamento padrão das bordas */
+  --espaco: 1rem;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --fonte: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ============== 2. RESET E BASE ====================================== */
+
+/* box-sizing: border-box faz o padding e a borda ficarem DENTRO da
+   largura definida. Sem isso, width: 100% + padding estoura a tela.
+   (Isso é o "box model": conteúdo + padding + border + margin.) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* rolagem suave ao clicar em links com # */
+}
+
+body {
+  font-family: var(--fonte);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%; /* imagem nunca fica maior que o espaço disponível */
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 { font-size: 2rem; line-height: 1.15; font-weight: 800; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin-bottom: 0.5rem; }
+h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+
+/* [hidden] garante que o atributo hidden sempre esconda, mesmo se outra
+   regra CSS definir display: flex/grid no elemento */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ============== 3. UTILITÁRIOS ======================================= */
+.container {
+  width: 100%;
+  max-width: 75rem;          /* 1200px: largura máxima do conteúdo */
+  margin: 0 auto;            /* margem automática nas laterais = centraliza */
+  padding: 0 1.25rem;
+}
+
+.container-estreito {
+  max-width: 42rem;
+}
+
+.secao {
+  padding: 3.5rem 0;
+}
+
+.secao-alternada {
+  background-color: var(--cor-fundo-2);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.sobretitulo {
+  color: var(--cor-primaria);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.texto-suave { color: var(--cor-texto-suave); }
+.texto-pequeno { font-size: 0.8rem; margin-top: 0.75rem; }
+
+/* GRID: divide o espaço em colunas. No celular tudo começa com 1 coluna;
+   as media queries no final aumentam o número de colunas. */
+.grade-2,
+.grade-3,
+.grade-4 {
+  display: grid;
+  grid-template-columns: 1fr;  /* 1fr = 1 fração do espaço livre */
+  gap: 1.25rem;
+}
+
+.cartao {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+}
+
+.cartao-destaque {
+  background: linear-gradient(160deg, #2a0f18, var(--cor-superficie) 60%);
+  border-color: #4c1d2b;
+}
+
+.bloco {
+  margin-top: 1.5rem;
+  scroll-margin-top: 6rem; /* ao pular para #interesse, não fica escondido atrás do cabeçalho fixo */
+}
+
+
+/* ============== 4. BOTÕES ============================================ */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s; /* animação suave no hover */
+  text-align: center;
+}
+
+.botao:hover { transform: translateY(-1px); }
+
+.botao-primario {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+.botao-primario:hover { background-color: var(--cor-primaria-escura); }
+
+.botao-escuro {
+  background-color: var(--cor-superficie);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+.botao-escuro:hover { background-color: #24242b; }
+
+.botao-whatsapp {
+  background-color: var(--cor-whatsapp);
+  color: #fff;
+}
+
+.botao-largo { width: 100%; margin-top: 0.5rem; }
+.botao-pequeno { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+/* Botão desabilitado (pseudo-classe :disabled) e link "desabilitado" (classe) */
+.botao:disabled,
+.botao.desabilitado {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.grupo-botoes {
+  display: flex;
+  flex-wrap: wrap;    /* se não couber, os botões descem para a linha de baixo */
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.grupo-botoes-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+
+/* ============== 5. CABEÇALHO E MENU ================================== */
+.barra-topo {
+  background-color: #08080a;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.barra-topo-conteudo {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.barra-topo-contatos { display: none; } /* no celular não cabe */
+
+.ponto-verde,
+.ponto-vermelho {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;   /* 50% transforma o quadrado em círculo */
+  background-color: var(--cor-sucesso);
+  margin-right: 0.25rem;
+}
+.ponto-vermelho { background-color: var(--cor-primaria); }
+
+/* position: sticky = o cabeçalho "gruda" no topo ao rolar a página */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;        /* fica por cima do resto do conteúdo */
+  background-color: rgba(14, 14, 17, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+/* FLEXBOX: alinha logo, botão e menu na mesma linha */
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.logo span { color: var(--cor-primaria); }
+
+.botao-menu {
+  background: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.5rem;
+  color: var(--cor-texto);
+  font-size: 1.3rem;
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+}
+
+/* No celular o menu ocupa a linha inteira e começa ESCONDIDO.
+   O geral.js coloca a classe "aberto" para mostrar. */
+.menu-principal {
+  display: none;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+.menu-principal.aberto {
+  display: block;
+}
+
+.menu-principal ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-principal ul a {
+  display: block;
+  padding: 0.6rem 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.menu-principal ul a:hover,
+.menu-principal ul a.ativo {
+  color: var(--cor-texto);
+}
+
+.area-usuario {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+
+/* ============== 6. HERO E SEÇÕES ===================================== */
+.hero {
+  padding: 3rem 0 2.5rem;
+  background:
+    radial-gradient(ellipse at 75% 40%, rgba(225, 29, 72, 0.22), transparent 55%),
+    linear-gradient(180deg, #1a0b10, var(--cor-fundo));
+}
+
+.hero-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hero-texto p {
+  color: var(--cor-texto-suave);
+  margin-top: 1rem;
+  max-width: 34rem;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;   /* valor alto = formato de "pílula" */
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.hero-imagem {
+  width: 100%;
+  max-width: 30rem;
+  align-self: center;
+}
+
+.busca-rapida {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.busca-rapida .botao {
+  align-self: end;
+}
+
+.secao-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.secao-descricao {
+  max-width: 28rem;
+}
+
+.cabecalho-pagina {
+  padding: 2.5rem 0;
+  background: linear-gradient(180deg, #1a0b10, var(--cor-fundo));
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho-pagina h1 {
+  margin-bottom: 0.4rem;
+}
+
+.cartao-diferencial {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+}
+
+.cartao-diferencial p {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.icone {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #4c1d2b;
+  border-radius: 0.5rem;
+  fill: none;
+  stroke: var(--cor-primaria);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.depoimento p {
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+
+.depoimento cite {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  font-style: normal;
+}
+
+.grade-3 { margin-top: 1.5rem; }
+
+.showroom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.lista-info li {
+  margin-top: 0.6rem;
+  color: var(--cor-texto-suave);
+}
+
+.lista-info strong { color: var(--cor-texto); }
+
+
+/* ============== 7. CARDS DE VEÍCULO ================================== */
+.grade-veiculos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card-veiculo {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;          /* corta a imagem nos cantos arredondados */
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card-veiculo:hover {
+  transform: translateY(-4px);
+  border-color: #3f3f46;
+}
+
+/* position: relative no pai permite posicionar os selos (absolute)
+   em relação a ESTA caixa, e não à página inteira. */
+.card-imagem {
+  position: relative;
+}
+
+.card-imagem img {
+  width: 100%;
+  aspect-ratio: 16 / 10;     /* todas as fotos com a mesma proporção */
+  object-fit: cover;         /* preenche sem deformar a imagem */
+}
+
+.selo-status,
+.selo-categoria {
+  position: absolute;
+  top: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.selo-status { left: 0.6rem; }
+.selo-categoria { right: 0.6rem; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+.status-disponivel { color: var(--cor-sucesso); }
+.status-reservado { color: var(--cor-alerta); }
+.status-vendido { color: var(--cor-primaria); }
+
+.tarja-vendido {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  padding: 0.35rem;
+  background-color: rgba(225, 29, 72, 0.9);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-align: center;
+  transform: rotate(-6deg);
+}
+
+.card-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                   /* ocupa o espaço que sobrar: rodapés alinhados */
+  padding: 1rem;
+}
+
+.card-marca {
+  color: var(--cor-primaria);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.card-titulo { margin: 0.1rem 0; }
+
+.card-versao {
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+.card-info {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.card-selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.selo {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+/* Seletor de "primeiro filho": o primeiro selo fica verde */
+.selo:first-child {
+  color: var(--cor-sucesso);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.card-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;          /* empurra o rodapé para o fundo do card */
+}
+
+.card-rodape small {
+  display: block;
+  color: var(--cor-texto-suave);
+  font-size: 0.7rem;
+}
+
+.card-rodape strong { font-size: 1.1rem; }
+
+
+/* ============== 8. PÁGINAS ESPECÍFICAS =============================== */
+
+/* ---- Estoque ---- */
+.layout-estoque {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.painel-filtros {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  align-self: start;
+}
+
+.painel-filtros h2 { font-size: 1.1rem; }
+
+.barra-resultados {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.mensagem-vazia {
+  padding: 2rem;
+  text-align: center;
+  color: var(--cor-texto-suave);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+/* ---- Detalhes do veículo ---- */
+.trilha {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 1.25rem;
+}
+
+.trilha a:hover { color: var(--cor-texto); }
+
+.layout-detalhes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.galeria-principal {
+  position: relative;
+  border-radius: var(--raio);
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+}
+
+.galeria-principal img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.galeria-miniaturas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 colunas iguais */
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.miniatura {
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.miniatura.selecionada {
+  border-color: var(--cor-primaria);
+  opacity: 1;
+}
+
+.resumo-veiculo h1 { font-size: 1.75rem; }
+
+.resumo-veiculo .card-selos { margin-top: 0.75rem; }
+
+.preco-grande small {
+  display: block;
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+.preco-grande strong {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.texto-aviso {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--cor-alerta);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 0.5rem;
+}
+
+.ficha-tecnica {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.ficha-tecnica dt {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.ficha-tecnica dd { font-weight: 600; }
+
+.lista-opcionais li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+/* ::before insere um conteúdo antes de cada item, sem mexer no HTML */
+.lista-opcionais li::before {
+  content: "✓ ";
+  color: var(--cor-sucesso);
+}
+
+/* ---- Financiamento ---- */
+.layout-financiamento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.rotulo {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  margin: 0.5rem 0;
+}
+
+.opcoes-prazo {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.botao-prazo {
+  padding: 0.6rem 0;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.5rem;
+  color: var(--cor-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.botao-prazo.selecionado {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+.resultado-simulacao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.resultado-simulacao small { color: var(--cor-texto-suave); }
+
+.valor-parcela span {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+}
+
+.resumo-simulacao {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.resumo-simulacao strong { color: var(--cor-texto); }
+
+.disclaimer {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+/* list-style decimal: numeração automática 1, 2, 3... */
+.lista-passos {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: 1rem 0;
+  color: var(--cor-texto-suave);
+}
+
+.lista-passos li { margin-bottom: 0.5rem; }
+
+/* ---- Sobre ---- */
+.grade-numeros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.numero strong {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--cor-primaria);
+}
+
+.numero span { color: var(--cor-texto-suave); font-size: 0.85rem; }
+
+.foto-loja img {
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+}
+
+.foto-loja figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.grade-parceiros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.grade-parceiros li {
+  text-align: center;
+  font-weight: 600;
+  padding: 1.25rem;
+}
+
+/* ---- Contato ---- */
+.mapa {
+  width: 100%;
+  min-height: 18rem;
+  border: 0;
+  border-radius: var(--raio);
+  filter: grayscale(0.6) invert(0.9) hue-rotate(180deg); /* deixa o mapa "escuro" */
+}
+
+/* ---- Login / Minha conta ---- */
+.abas {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.aba {
+  flex: 1;
+  padding: 0.7rem;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.5rem;
+  color: var(--cor-texto-suave);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aba.ativa {
+  color: var(--cor-texto);
+  border-color: var(--cor-primaria);
+}
+
+.lista-conta li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.lista-conta a { font-weight: 600; }
+.lista-conta a:hover { color: var(--cor-primaria); }
+.lista-conta span { color: var(--cor-texto-suave); font-size: 0.85rem; }
+
+
+/* ============== 9. FORMULÁRIOS E MENSAGENS =========================== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+}
+
+.campo label {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Seletor de atributo: pega inputs pelo tipo */
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.5rem;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+/* :focus = quando o campo está selecionado (clicado ou via Tab) */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+}
+
+.campo input[readonly] {
+  opacity: 0.7;
+}
+
+/* Classe colocada pelo JS quando o campo tem erro */
+.campo-invalido {
+  border-color: var(--cor-primaria) !important;
+}
+
+.mensagem-erro {
+  color: #fb7185;
+  font-size: 0.75rem;
+  min-height: 1em;
+}
+
+.campo-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.campo-inline select { width: auto; }
+
+.campo-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.campo-checkbox input { accent-color: var(--cor-primaria); }
+
+.grade-formulario {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 1rem;
+  margin-top: 1rem;
+}
+
+.grade-formulario .botao { justify-self: start; }
+
+.caixa-info,
+.caixa-sucesso {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.caixa-info {
+  background-color: rgba(225, 29, 72, 0.08);
+  border: 1px solid #4c1d2b;
+}
+
+.caixa-sucesso {
+  background-color: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.caixa-sucesso p { margin-bottom: 0.6rem; }
+
+.caixa-erro { text-align: center; }
+.caixa-erro .botao { margin-top: 1rem; }
+
+/* Aviso flutuante criado pelo geral.js (position: fixed = preso na tela) */
+.aviso {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--sombra);
+  animation: aparecer 0.3s ease;
+}
+
+.aviso-sucesso { background-color: #15803d; }
+.aviso-erro { background-color: var(--cor-primaria-escura); }
+
+/* @keyframes define uma animação: do estado "from" ao "to" */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============== 10. RODAPÉ =========================================== */
+.rodape {
+  margin-top: 2rem;
+  padding-top: 3rem;
+  background-color: #08080a;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 0.875rem;
+}
+
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.rodape p,
+.rodape li {
+  color: var(--cor-texto-suave);
+  margin-top: 0.5rem;
+}
+
+.rodape h3 { font-size: 0.9rem; }
+.rodape a:hover { color: var(--cor-texto); }
+
+.rodape-final {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 0.75rem;
+}
+
+
+/* =====================================================================
+   11. RESPONSIVIDADE (MEDIA QUERIES)
+   ---------------------------------------------------------------------
+   "@media (min-width: 40rem)" = "aplique estas regras quando a tela
+   tiver PELO MENOS 40rem (640px) de largura". Como o CSS acima foi
+   feito para celular, aqui só acrescentamos colunas e ajustes.
+   ===================================================================== */
+
+/* ---- Tablet: a partir de 640px ---- */
+@media (min-width: 40rem) {
+  h1 { font-size: 2.6rem; }
+
+  .barra-topo-contatos { display: inline; }
+
+  .grade-2,
+  .grade-veiculos,
+  .grade-formulario,
+  .grade-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .busca-rapida { grid-template-columns: repeat(2, 1fr); }
+
+  .grade-parceiros { grid-template-columns: repeat(3, 1fr); }
+
+  /* campo de mensagem ocupa a linha inteira do formulário */
+  .campo-largo { grid-column: 1 / -1; }
+
+  .aviso { left: auto; max-width: 24rem; }
+
+  .rodape-grade { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Computador: a partir de 1024px ---- */
+@media (min-width: 64rem) {
+  h1 { font-size: 3rem; }
+
+  /* O botão ☰ some e o menu aparece sempre, em linha */
+  .botao-menu { display: none; }
+
+  .cabecalho-conteudo { flex-wrap: nowrap; }
+
+  .menu-principal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;
+    flex: 1;
+    padding-top: 0;
+    margin-left: 2rem;
+  }
+
+  .menu-principal ul {
+    flex-direction: row;
+    gap: 1.25rem;
+    margin: 0 auto;
+  }
+
+  .menu-principal ul a {
+    border-bottom: 2px solid transparent;
+    padding: 0.3rem 0;
+    font-size: 0.875rem;
+  }
+
+  .menu-principal ul a.ativo { border-bottom-color: var(--cor-primaria); }
+
+  .area-usuario { margin-top: 0; }
+
+  .hero { padding: 5rem 0 3rem; }
+
+  .hero-conteudo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-texto { flex: 1; }
+  .hero-imagem { flex: 1; }
+
+  .busca-rapida { grid-template-columns: repeat(4, 1fr) auto; }
+
+  .grade-4,
+  .grade-veiculos { grid-template-columns: repeat(4, 1fr); }
+
+  /* No estoque, a lateral de filtros ocupa 260px e os cards o resto */
+  .layout-estoque { grid-template-columns: 16.25rem 1fr; }
+  .grade-estoque { grid-template-columns: repeat(3, 1fr); }
+
+  .layout-detalhes { grid-template-columns: 1.4fr 1fr; }
+
+  .layout-financiamento { grid-template-columns: 1.6fr 1fr; }
+
+  .ficha-tecnica { grid-template-columns: repeat(4, 1fr); }
+
+  .showroom { grid-template-columns: 1fr 1fr; align-items: center; }
+
+  .rodape-grade { grid-template-columns: 2fr 1fr 1fr 1fr; }
+}

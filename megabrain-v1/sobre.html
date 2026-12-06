@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- charset UTF-8: permite acentos e ç sem virar símbolo estranho -->
+  <meta charset="UTF-8">
+  <!-- viewport: essencial para o site se adaptar ao celular (responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre nós | McQueen Motors</title>
+  <meta name="description" content="História, missão e parcerias da McQueen Motors.">
+  <!-- Fonte Inter do Google Fonts (se estiver sem internet, o CSS usa uma fonte do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Um único arquivo CSS para o site inteiro -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <div class="barra-topo">
+    <div class="container barra-topo-conteudo">
+      <span><span class="ponto-verde"></span> Loja física: seg. a sáb., 8h às 18h</span>
+      <span class="barra-topo-contatos">(82) 98002-8922 &nbsp;|&nbsp; contato@mcqueenmotors.com.br</span>
+    </div>
+  </div>
+
+  <!-- ================= CABEÇALHO =================
+       <header> e <nav> são tags SEMÂNTICAS: dizem ao navegador (e ao
+       Google, e a leitores de tela) o papel de cada parte da página. -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+
+      <!-- Botão que só aparece no celular (o CSS esconde no computador) -->
+      <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="sobre.html#parcerias">Parcerias</a></li>
+        </ul>
+        <!-- O geral.js troca estes botões por "Olá, Nome" + "Sair" quando há alguém logado -->
+        <div class="area-usuario" id="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html?aba=cadastro" class="botao botao-primario">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main>
+
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <p class="sobretitulo">A loja</p>
+        <h1>Sobre a McQueen Motors</h1>
+        <p class="texto-suave">Vitrine digital e loja física de seminovos com procedência documentada.</p>
+      </div>
+    </section>
+
+    <!-- ===== HISTÓRIA + NÚMEROS ===== -->
+    <section class="secao">
+      <div class="container grade-2">
+        <div>
+          <h2>Nossa história</h2>
+          <p class="texto-suave">A McQueen Motors nasceu com uma ideia simples: o cliente deve saber tudo sobre o carro antes de sair de casa. Por isso cada veículo do estoque tem laudo cautelar, histórico de revisões e fotos reais publicados no site.</p>
+          <p class="texto-suave">Trabalhamos com carros intermediários, Premium, SUVs e sedãs, sempre com vistoria própria e garantia.</p>
+        </div>
+        <div class="grade-numeros">
+          <div class="cartao numero"><strong>2.400+</strong><span>carros entregues</span></div>
+          <div class="cartao numero"><strong>100%</strong><span>com laudo cautelar</span></div>
+          <div class="cartao numero"><strong>12</strong><span>anos de mercado</span></div>
+          <div class="cartao numero"><strong>4,9</strong><span>nota dos clientes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MISSÃO, VISÃO, VALORES ===== -->
+    <section class="secao secao-alternada">
+      <div class="container grade-3">
+        <article class="cartao">
+          <h3>Missão</h3>
+          <p class="texto-suave">Vender carros com transparência total, do anúncio à entrega das chaves.</p>
+        </article>
+        <article class="cartao">
+          <h3>Visão</h3>
+          <p class="texto-suave">Ser a loja de seminovos mais confiável do Nordeste.</p>
+        </article>
+        <article class="cartao">
+          <h3>Valores</h3>
+          <p class="texto-suave">Honestidade, procedência comprovada e atendimento sem pressão.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== GALERIA DA LOJA ===== -->
+    <section class="secao">
+      <div class="container">
+        <h2>Nossa estrutura</h2>
+        <!-- <figure> agrupa uma imagem com sua legenda (<figcaption>) -->
+        <div class="grade-4">
+          <figure class="foto-loja"><img src="img/loja/loja-1.svg" alt="Showroom"><figcaption>Showroom</figcaption></figure>
+          <figure class="foto-loja"><img src="img/loja/loja-2.svg" alt="Oficina de vistoria"><figcaption>Oficina de vistoria</figcaption></figure>
+          <figure class="foto-loja"><img src="img/loja/loja-3.svg" alt="Sala de atendimento"><figcaption>Sala de atendimento</figcaption></figure>
+          <figure class="foto-loja"><img src="img/loja/loja-4.svg" alt="Entrega das chaves"><figcaption>Entrega das chaves</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARCERIAS (o menu leva direto para cá com sobre.html#parcerias) ===== -->
+    <section class="secao secao-alternada" id="parcerias">
+      <div class="container">
+        <p class="sobretitulo">Parcerias</p>
+        <h2>Bancos e empresas parceiras</h2>
+        <p class="texto-suave">Trabalhamos com instituições que garantem crédito rápido e laudos confiáveis.</p>
+        <ul class="grade-parceiros">
+          <li class="cartao">Banco do Brasil</li>
+          <li class="cartao">Itaú</li>
+          <li class="cartao">Santander</li>
+          <li class="cartao">Bradesco Financiamentos</li>
+          <li class="cartao">Banco BV</li>
+          <li class="cartao">Vistoria cautelar credenciada</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== POLÍTICA DE PRIVACIDADE ===== -->
+    <section class="secao" id="privacidade">
+      <div class="container cartao">
+        <h2>Política de Privacidade</h2>
+        <p class="texto-suave">Os dados informados nos formulários são usados apenas para contato comercial. Nesta versão acadêmica, tudo fica salvo somente no seu navegador (localStorage) e nada é enviado para servidores.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Vitrine digital e concessionária física especializada em automóveis intermediários, Premium, SUV e sedãs com laudo cautelar e procedência certificada.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="sobre.html">A Loja</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="sobre.html#parcerias">Parcerias</a></li>
+          <li><a href="sobre.html#privacidade">Política de Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a Sáb., 8h às 18h</li>
+          <li>(82) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Ponta Verde, Maceió - AL</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape-final">
+      <p>© <span id="ano-atual">2026</span> McQueen Motors. Todos os direitos reservados.</p>
+      <p>Projeto acadêmico: Prática de Programação, UEG</p>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS =================
+       Ficam no FINAL do body para que todo o HTML já exista quando o
+       JavaScript rodar (senão o querySelector não acha os elementos).
+       A ORDEM IMPORTA: biblioteca e dados primeiro, porque os outros
+       arquivos usam as funções e o array definidos neles. -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <!-- Esta página não precisa de script próprio -->
+</body>
+</html>

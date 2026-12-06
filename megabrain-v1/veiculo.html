@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- charset UTF-8: permite acentos e ç sem virar símbolo estranho -->
+  <meta charset="UTF-8">
+  <!-- viewport: essencial para o site se adaptar ao celular (responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do veículo | McQueen Motors</title>
+  <meta name="description" content="Ficha técnica, fotos e formulário de interesse.">
+  <!-- Fonte Inter do Google Fonts (se estiver sem internet, o CSS usa uma fonte do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Um único arquivo CSS para o site inteiro -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <div class="barra-topo">
+    <div class="container barra-topo-conteudo">
+      <span><span class="ponto-verde"></span> Loja física: seg. a sáb., 8h às 18h</span>
+      <span class="barra-topo-contatos">(82) 98002-8922 &nbsp;|&nbsp; contato@mcqueenmotors.com.br</span>
+    </div>
+  </div>
+
+  <!-- ================= CABEÇALHO =================
+       <header> e <nav> são tags SEMÂNTICAS: dizem ao navegador (e ao
+       Google, e a leitores de tela) o papel de cada parte da página. -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+
+      <!-- Botão que só aparece no celular (o CSS esconde no computador) -->
+      <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="sobre.html#parcerias">Parcerias</a></li>
+        </ul>
+        <!-- O geral.js troca estes botões por "Olá, Nome" + "Sair" quando há alguém logado -->
+        <div class="area-usuario" id="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html?aba=cadastro" class="botao botao-primario">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main>
+
+    <!-- Esta página é um "modelo": serve para QUALQUER veículo.
+         O veiculo.js lê o id na URL (veiculo.html?id=3) e preenche tudo. -->
+    <section class="secao">
+      <div class="container">
+
+        <p id="carregando" class="texto-suave">Carregando veículo...</p>
+
+        <!-- Aparece só se o id não existir (tratado com try/catch no JS) -->
+        <div id="erro-veiculo" class="cartao caixa-erro" hidden>
+          <h1>Veículo não encontrado</h1>
+          <p id="erro-texto" class="texto-suave"></p>
+          <a href="estoque.html" class="botao botao-primario">Voltar ao estoque</a>
+        </div>
+
+        <article id="detalhes-veiculo" hidden>
+          <!-- "Trilha" de navegação (breadcrumb) -->
+          <nav class="trilha" aria-label="Você está em">
+            <a href="index.html">Início</a> / <a href="estoque.html">Estoque</a> / <span id="trilha-nome"></span>
+          </nav>
+
+          <div class="layout-detalhes">
+            <!-- GALERIA: foto grande + miniaturas clicáveis -->
+            <div class="galeria">
+              <div class="galeria-principal">
+                <img id="foto-principal" src="img/carro-destaque.svg" alt="">
+                <span id="status-detalhe" class="selo-status"></span>
+                <div id="tarja-detalhe" class="tarja-vendido" hidden>VENDIDO</div>
+              </div>
+              <div class="galeria-miniaturas" id="miniaturas"></div>
+            </div>
+
+            <!-- RESUMO + BOTÕES DE AÇÃO -->
+            <div class="cartao resumo-veiculo">
+              <p class="card-marca" id="det-marca"></p>
+              <h1 id="det-titulo"></h1>
+              <p class="card-versao" id="det-versao"></p>
+              <div class="card-selos" id="det-selos"></div>
+              <p class="preco-grande"><small>À vista</small><strong id="det-preco"></strong></p>
+
+              <div class="grupo-botoes-coluna">
+                <button type="button" id="botao-interesse" class="botao botao-primario">Tenho interesse</button>
+                <button type="button" id="botao-visita" class="botao botao-escuro">Agendar visita</button>
+                <a id="botao-simular" class="botao botao-escuro" href="financiamento.html">Simular financiamento</a>
+                <button type="button" id="botao-favorito" class="botao botao-escuro">☆ Salvar nos favoritos</button>
+                <a id="botao-whatsapp" class="botao botao-whatsapp" href="#" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+              </div>
+              <p id="aviso-indisponivel" class="texto-aviso" hidden></p>
+            </div>
+          </div>
+
+          <!-- FICHA TÉCNICA: <dl> é uma "lista de definições" (termo + descrição) -->
+          <section class="cartao bloco">
+            <h2>Ficha técnica</h2>
+            <dl class="ficha-tecnica" id="ficha-tecnica"></dl>
+          </section>
+
+          <div class="grade-2">
+            <section class="cartao bloco">
+              <h2>Opcionais</h2>
+              <ul class="lista-opcionais" id="lista-opcionais"></ul>
+            </section>
+            <section class="cartao bloco">
+              <h2>Histórico e procedência</h2>
+              <p id="det-historico" class="texto-suave"></p>
+            </section>
+          </div>
+
+          <!-- FORMULÁRIO DE INTERESSE (lead). O id="interesse" permite
+               pular direto para cá com o link veiculo.html?id=3#interesse -->
+          <section class="cartao bloco" id="interesse">
+            <h2>Formalizar interesse</h2>
+
+            <!-- Mostrado quando NÃO há usuário logado (regra RN06) -->
+            <div id="interesse-sem-login" hidden>
+              <p class="texto-suave">Para formalizar interesse ou agendar visita, entre na sua conta ou faça um cadastro rápido. Você volta para cá automaticamente.</p>
+              <button type="button" id="botao-fazer-login" class="botao botao-primario">Entrar ou cadastrar</button>
+            </div>
+
+            <!-- Mostrado quando o carro está Reservado ou Vendido -->
+            <p id="interesse-bloqueado" class="texto-aviso" hidden></p>
+
+            <!-- Resumo da simulação vinda da página de financiamento (RN14) -->
+            <div id="simulacao-anexada" class="caixa-info" hidden></div>
+
+            <!-- novalidate: desliga a validação automática do navegador,
+                 para que as NOSSAS mensagens de erro (do JS) apareçam. -->
+            <form id="form-interesse" class="grade-formulario" novalidate hidden>
+              <div class="campo">
+                <label for="lead-nome">Nome completo *</label>
+                <input type="text" id="lead-nome" autocomplete="name">
+                <small class="mensagem-erro"></small>
+              </div>
+              <div class="campo">
+                <label for="lead-telefone">WhatsApp *</label>
+                <input type="tel" id="lead-telefone" placeholder="(62) 98000-1234" autocomplete="tel">
+                <small class="mensagem-erro"></small>
+              </div>
+              <div class="campo">
+                <label for="lead-email">E-mail *</label>
+                <input type="email" id="lead-email" autocomplete="email">
+                <small class="mensagem-erro"></small>
+              </div>
+              <div class="campo">
+                <label for="lead-veiculo">Veículo de interesse *</label>
+                <!-- readonly: a pessoa vê, mas não consegue editar -->
+                <input type="text" id="lead-veiculo" readonly>
+                <small class="mensagem-erro"></small>
+              </div>
+              <div class="campo">
+                <label for="lead-troca">Quer incluir um usado na troca?</label>
+                <select id="lead-troca">
+                  <option>Não</option>
+                  <option>Sim</option>
+                </select>
+                <small class="mensagem-erro"></small>
+              </div>
+              <div class="campo">
+                <label for="lead-preferencia">Preferência de contato</label>
+                <select id="lead-preferencia">
+                  <option>WhatsApp</option>
+                  <option>Ligação</option>
+                  <option>Visita presencial</option>
+                </select>
+                <small class="mensagem-erro"></small>
+              </div>
+              <div class="campo campo-largo">
+                <label for="lead-mensagem">Mensagem (opcional)</label>
+                <textarea id="lead-mensagem" rows="3" placeholder="Ex.: Posso ir no sábado de manhã?"></textarea>
+                <small class="mensagem-erro"></small>
+              </div>
+              <button type="submit" id="botao-enviar-interesse" class="botao botao-primario">Enviar interesse</button>
+            </form>
+
+            <!-- Mensagem de sucesso, preenchida pelo JS depois do envio -->
+            <div id="interesse-enviado" class="caixa-sucesso" hidden></div>
+          </section>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Vitrine digital e concessionária física especializada em automóveis intermediários, Premium, SUV e sedãs com laudo cautelar e procedência certificada.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="sobre.html">A Loja</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="sobre.html#parcerias">Parcerias</a></li>
+          <li><a href="sobre.html#privacidade">Política de Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a Sáb., 8h às 18h</li>
+          <li>(82) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Ponta Verde, Maceió - AL</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape-final">
+      <p>© <span id="ano-atual">2026</span> McQueen Motors. Todos os direitos reservados.</p>
+      <p>Projeto acadêmico: Prática de Programação, UEG</p>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS =================
+       Ficam no FINAL do body para que todo o HTML já exista quando o
+       JavaScript rodar (senão o querySelector não acha os elementos).
+       A ORDEM IMPORTA: biblioteca e dados primeiro, porque os outros
+       arquivos usam as funções e o array definidos neles. -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/veiculo.js"></script>
+</body>
+</html>
