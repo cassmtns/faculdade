@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- charset UTF-8: permite acentos e ç sem virar símbolo estranho -->
+  <meta charset="UTF-8">
+  <!-- viewport: essencial para o site se adaptar ao celular (responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avalie seu Usado | McQueen Motors</title>
+  <meta name="description" content="Envie seu carro para avaliação na troca.">
+  <!-- Fonte Inter do Google Fonts (se estiver sem internet, o CSS usa uma fonte do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Um único arquivo CSS para o site inteiro -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= CABEÇALHO =================
+       <header> e <nav> são tags SEMÂNTICAS: dizem ao navegador (e ao
+       Google, e a leitores de tela) o papel de cada parte da página. -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+
+      <!-- Botão que só aparece no celular (o CSS esconde no computador) -->
+      <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <!-- O geral.js troca estes botões por "Olá, Nome" + "Sair" quando há alguém logado -->
+        <div class="area-usuario" id="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html?aba=cadastro" class="botao botao-primario">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main>
+
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <p class="sobretitulo">Troca inteligente</p>
+        <h1>Avalie seu Usado</h1>
+        <p class="texto-suave">Informe os dados do seu veículo atual e receba uma pré-avaliação para usar como entrada.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container layout-financiamento">
+
+        <div class="cartao">
+          <h2>Dados do seu veículo</h2>
+          <p id="aviso-usuario" class="texto-suave">Você pode preencher agora. Para enviar, pediremos login ou um cadastro rápido.</p>
+
+          <form id="form-avaliacao" class="grade-formulario" novalidate>
+            <div class="campo">
+              <label for="av-marca">Marca *</label>
+              <input type="text" id="av-marca" placeholder="Ex.: Honda">
+              <small class="mensagem-erro"></small>
+            </div>
+            <div class="campo">
+              <label for="av-modelo">Modelo *</label>
+              <input type="text" id="av-modelo" placeholder="Ex.: Civic">
+              <small class="mensagem-erro"></small>
+            </div>
+            <div class="campo">
+              <label for="av-versao">Versão *</label>
+              <input type="text" id="av-versao" placeholder="Ex.: Touring 2.0">
+              <small class="mensagem-erro"></small>
+            </div>
+            <div class="campo">
+              <label for="av-ano">Ano/modelo *</label>
+              <!-- type="text" + inputmode="numeric": abre o teclado numérico no celular, sem as setinhas do type="number" -->
+              <input type="text" id="av-ano" inputmode="numeric" maxlength="4" placeholder="Ex.: 2022">
+              <small class="mensagem-erro"></small>
+            </div>
+            <div class="campo">
+              <label for="av-km">Quilometragem atual *</label>
+              <input type="number" id="av-km" placeholder="Ex.: 34000" min="0">
+              <small class="mensagem-erro"></small>
+            </div>
+            <div class="campo">
+              <label for="av-estado">Estado geral *</label>
+              <select id="av-estado">
+                <option value="">Selecione</option>
+                <option>Excelente</option>
+                <option>Bom</option>
+                <option>Regular</option>
+              </select>
+              <small class="mensagem-erro"></small>
+            </div>
+            <div class="campo">
+              <label for="av-placa">Placa *</label>
+              <input type="text" id="av-placa" placeholder="ABC1D23">
+              <small class="mensagem-erro"></small>
+            </div>
+            <div class="campo campo-largo">
+              <label for="av-observacoes">Observações (opcional)</label>
+              <textarea id="av-observacoes" rows="3" placeholder="Ex.: pneus novos, pequeno risco no para-choque"></textarea>
+              <small class="mensagem-erro"></small>
+            </div>
+            <button type="submit" class="botao botao-primario">Solicitar avaliação</button>
+          </form>
+
+          <div id="avaliacao-enviada" class="caixa-sucesso" hidden></div>
+        </div>
+
+        <aside class="cartao cartao-destaque">
+          <p class="sobretitulo">O que avaliamos</p>
+          <h2>Avaliação transparente</h2>
+          <ul class="lista-passos">
+            <li>Estado de carroceria, pintura e interior.</li>
+            <li>Histórico de revisões e quilometragem.</li>
+            <li>Consulta interna da placa (multas, sinistro, restrições).</li>
+            <li>Valor de mercado da versão e do ano.</li>
+          </ul>
+          <p class="texto-suave">Carros com mais de 10 anos ou acima de 150.000 km passam por uma avaliação especial antes do retorno.</p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Vitrine digital e concessionária física especializada em automóveis intermediários, Premium, SUV e sedãs com laudo cautelar e procedência certificada.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="sobre.html">A Loja</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="sobre.html#parcerias">Parcerias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a Sáb., 8h às 18h</li>
+          <li>(62) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Setor Bueno, Goiânia - GO</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS =================
+       Ficam no FINAL do body para que todo o HTML já exista quando o
+       JavaScript rodar (senão o querySelector não acha os elementos).
+       A ORDEM IMPORTA: biblioteca e dados primeiro, porque os outros
+       arquivos usam as funções e o array definidos neles. -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/avalie.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- charset UTF-8: permite acentos e ç sem virar símbolo estranho -->
+  <meta charset="UTF-8">
+  <!-- viewport: essencial para o site se adaptar ao celular (responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque | McQueen Motors</title>
+  <meta name="description" content="Catálogo completo de veículos com filtros.">
+  <!-- Fonte Inter do Google Fonts (se estiver sem internet, o CSS usa uma fonte do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Um único arquivo CSS para o site inteiro -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= CABEÇALHO =================
+       <header> e <nav> são tags SEMÂNTICAS: dizem ao navegador (e ao
+       Google, e a leitores de tela) o papel de cada parte da página. -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+
+      <!-- Botão que só aparece no celular (o CSS esconde no computador) -->
+      <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <!-- O geral.js troca estes botões por "Olá, Nome" + "Sair" quando há alguém logado -->
+        <div class="area-usuario" id="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html?aba=cadastro" class="botao botao-primario">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main>
+
+    <!-- ===== TÍTULO DA PÁGINA ===== -->
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <p class="sobretitulo">Catálogo geral</p>
+        <h1>Estoque</h1>
+        <p class="texto-suave">Todos os veículos da loja física, com laudo e procedência. Use os filtros para encontrar o seu.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container layout-estoque">
+
+        <!-- ===== FILTROS (lateral no computador, em cima no celular) =====
+             <aside> = conteúdo complementar ao principal. -->
+        <aside class="painel-filtros">
+          <form id="form-filtros">
+            <h2>Filtros</h2>
+
+            <div class="campo">
+              <label for="filtro-busca">Buscar por nome</label>
+              <input type="search" id="filtro-busca" placeholder="Ex.: Corolla, BMW...">
+            </div>
+
+            <div class="campo">
+              <label for="filtro-categoria">Categoria</label>
+              <select id="filtro-categoria">
+                <option value="">Todas</option>
+                <option>Intermediário</option>
+                <option>Premium</option>
+                <option>SUV</option>
+                <option>Sedã</option>
+              </select>
+            </div>
+
+            <!-- Os três selects abaixo são preenchidos pelo estoque.js -->
+            <div class="campo">
+              <label for="filtro-marca">Marca</label>
+              <select id="filtro-marca">
+                <option value="">Todas</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="filtro-ano">Ano a partir de</label>
+              <select id="filtro-ano">
+                <option value="">Qualquer</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="filtro-cambio">Câmbio</label>
+              <select id="filtro-cambio">
+                <option value="">Todos</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="filtro-preco">Preço máximo</label>
+              <select id="filtro-preco">
+                <option value="">Qualquer</option>
+                <option value="200000">Até R$ 200 mil</option>
+                <option value="350000">Até R$ 350 mil</option>
+                <option value="500000">Até R$ 500 mil</option>
+                <option value="700000">Até R$ 700 mil</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="filtro-km">Quilometragem máxima</label>
+              <select id="filtro-km">
+                <option value="">Qualquer</option>
+                <option value="10000">Até 10.000 km</option>
+                <option value="20000">Até 20.000 km</option>
+                <option value="30000">Até 30.000 km</option>
+                <option value="50000">Até 50.000 km</option>
+              </select>
+            </div>
+
+            <button type="button" id="botao-limpar" class="botao botao-escuro botao-largo">Limpar filtros</button>
+          </form>
+        </aside>
+
+        <!-- ===== RESULTADOS ===== -->
+        <div class="resultados">
+          <div class="barra-resultados">
+            <p id="contador-resultados"></p>
+            <div class="campo campo-inline">
+              <label for="ordenacao">Ordenar por</label>
+              <select id="ordenacao">
+                <option value="recentes">Mais recentes</option>
+                <option value="menor-preco">Menor preço</option>
+                <option value="maior-preco">Maior preço</option>
+                <option value="mais-novo">Ano mais novo</option>
+                <option value="menor-km">Menor quilometragem</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grade-veiculos grade-estoque" id="lista-veiculos"></div>
+
+          <!-- "hidden" esconde o elemento. O JS tira o hidden quando não há resultados. -->
+          <p class="mensagem-vazia" id="mensagem-vazia" hidden>Nenhum veículo encontrado com esses filtros. Tente limpar alguns.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Vitrine digital e concessionária física especializada em automóveis intermediários, Premium, SUV e sedãs com laudo cautelar e procedência certificada.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="sobre.html">A Loja</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="sobre.html#parcerias">Parcerias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a Sáb., 8h às 18h</li>
+          <li>(62) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Setor Bueno, Goiânia - GO</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS =================
+       Ficam no FINAL do body para que todo o HTML já exista quando o
+       JavaScript rodar (senão o querySelector não acha os elementos).
+       A ORDEM IMPORTA: biblioteca e dados primeiro, porque os outros
+       arquivos usam as funções e o array definidos neles. -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/estoque.js"></script>
+</body>
+</html>
