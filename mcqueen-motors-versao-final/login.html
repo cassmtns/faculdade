@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar ou cadastrar | McQueen Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+      <button id="botao-menu" class="botao-menu">☰</button>
+
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <div id="area-usuario" class="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html" class="botao">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+
+        <div id="area-acesso" class="grade-2">
+          <form id="form-login" class="cartao">
+            <h2>Entrar</h2>
+            <div class="campo">
+              <label for="login-email">E-mail</label>
+              <input type="text" id="login-email">
+            </div>
+            <div class="campo">
+              <label for="login-senha">Senha</label>
+              <input type="password" id="login-senha">
+            </div>
+            <p id="erro-login" class="erro"></p>
+            <button type="submit" class="botao">Entrar</button>
+          </form>
+
+          <form id="form-cadastro" class="cartao">
+            <h2>Criar conta</h2>
+            <div class="campo">
+              <label for="cad-nome">Nome completo</label>
+              <input type="text" id="cad-nome">
+            </div>
+            <div class="campo">
+              <label for="cad-email">E-mail</label>
+              <input type="text" id="cad-email">
+            </div>
+            <div class="campo">
+              <label for="cad-telefone">Telefone (só números)</label>
+              <input type="text" id="cad-telefone" placeholder="62980001234">
+            </div>
+            <div class="campo">
+              <label for="cad-senha">Senha (mínimo 6 caracteres)</label>
+              <input type="password" id="cad-senha">
+            </div>
+            <p id="erro-cadastro" class="erro"></p>
+            <button type="submit" class="botao">Cadastrar</button>
+          </form>
+        </div>
+
+        <div id="minha-conta" hidden>
+          <h1>Minha conta</h1>
+          <p id="dados-conta" class="texto-suave"></p>
+          <div class="grade-2">
+            <section class="cartao">
+              <h2>Favoritos</h2>
+              <ul id="lista-favoritos" class="lista-conta"></ul>
+            </section>
+            <section class="cartao">
+              <h2>Interesses enviados</h2>
+              <ul id="lista-interesses" class="lista-conta"></ul>
+            </section>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Carros intermediários, Premium, SUVs e sedãs com laudo e procedência.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a sáb., 8h às 18h</li>
+          <li>(62) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Setor Bueno, Goiânia - GO</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- A ordem importa: biblioteca e dados primeiro -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veículo | McQueen Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+      <button id="botao-menu" class="botao-menu">☰</button>
+
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html" class="ativo">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <div id="area-usuario" class="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html" class="botao">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+
+        <p id="carregando">Carregando...</p>
+
+        <div id="caixa-erro" class="cartao" hidden>
+          <h1>Ops!</h1>
+          <p id="mensagem-erro" class="texto-suave"></p>
+          <a href="estoque.html" class="botao">Voltar ao estoque</a>
+        </div>
+
+        <article id="detalhes" hidden>
+          <p class="texto-suave"><a href="estoque.html">Estoque</a> / detalhes</p>
+
+          <div class="layout-veiculo">
+            <img id="foto" class="foto-grande" src="" alt="">
+
+            <div class="cartao">
+              <p id="marca" class="marca"></p>
+              <h1 id="titulo"></h1>
+              <p id="versao" class="texto-suave"></p>
+              <div id="selos" class="selos"></div>
+              <p class="texto-suave">À vista</p>
+              <p id="preco" class="preco-grande"></p>
+
+              <div class="botoes-coluna">
+                <button id="botao-interesse" class="botao">Tenho interesse</button>
+                <a id="botao-simular" href="financiamento.html" class="botao botao-escuro">Simular financiamento</a>
+                <button id="botao-favorito" class="botao botao-escuro">Salvar nos favoritos</button>
+              </div>
+              <p id="aviso-reservado" class="aviso" hidden>Este veículo não está recebendo novas propostas no momento.</p>
+            </div>
+          </div>
+
+          <div class="grade-2">
+            <section class="cartao">
+              <h2>Ficha técnica</h2>
+              <ul id="ficha" class="ficha"></ul>
+            </section>
+            <section class="cartao">
+              <h2>Opcionais</h2>
+              <ul id="opcionais" class="lista-check"></ul>
+            </section>
+          </div>
+
+          <section id="interesse" class="cartao">
+            <h2>Formalizar interesse</h2>
+
+            <div id="precisa-login" hidden>
+              <p class="texto-suave">Para enviar seu interesse, entre na sua conta.</p>
+              <button id="link-login" class="botao">Entrar ou cadastrar</button>
+            </div>
+
+            <form id="form-interesse" class="formulario" hidden>
+              <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome">
+              </div>
+              <div class="campo">
+                <label for="telefone">Telefone (só números)</label>
+                <input type="text" id="telefone" placeholder="62980001234">
+              </div>
+              <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="text" id="email">
+              </div>
+              <div class="campo">
+                <label for="veiculo">Veículo de interesse</label>
+                <input type="text" id="veiculo" readonly>
+              </div>
+              <div class="campo">
+                <label for="troca">Tem carro para dar na troca?</label>
+                <select id="troca">
+                  <option>Não</option>
+                  <option>Sim</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="contato">Como prefere ser atendido?</label>
+                <select id="contato">
+                  <option>Ligação</option>
+                  <option>E-mail</option>
+                  <option>Visita presencial</option>
+                </select>
+              </div>
+              <div class="campo campo-largo">
+                <label for="mensagem">Mensagem (opcional)</label>
+                <textarea id="mensagem" rows="3"></textarea>
+              </div>
+              <p id="erro-interesse" class="erro campo-largo"></p>
+              <button type="submit" class="botao">Enviar interesse</button>
+            </form>
+
+            <p id="sucesso" class="sucesso" hidden>Interesse enviado! Nossa equipe vai entrar em contato.</p>
+          </section>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Carros intermediários, Premium, SUVs e sedãs com laudo e procedência.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a sáb., 8h às 18h</li>
+          <li>(62) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Setor Bueno, Goiânia - GO</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- A ordem importa: biblioteca e dados primeiro -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/veiculo.js"></script>
+</body>
+</html>

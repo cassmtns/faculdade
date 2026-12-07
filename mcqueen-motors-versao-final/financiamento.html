@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financiamento | McQueen Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+      <button id="botao-menu" class="botao-menu">☰</button>
+
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html" class="ativo">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <div id="area-usuario" class="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html" class="botao">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="topo-pagina">
+      <div class="container">
+        <h1>Financiamento</h1>
+        <p class="texto-suave">Simule as parcelas com a taxa de referência dos bancos parceiros.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container grade-2">
+
+        <div class="cartao">
+          <h2>Simulador</h2>
+          <div class="campo">
+            <label for="sim-carro">Veículo</label>
+            <select id="sim-carro">
+              <option value="">Escolha um veículo</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="sim-valor">Valor do veículo (R$)</label>
+            <input type="text" id="sim-valor" readonly>
+          </div>
+          <div class="campo">
+            <label for="sim-entrada">Entrada, mínimo 20% (R$)</label>
+            <input type="text" id="sim-entrada" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="sim-prazo">Prazo</label>
+            <select id="sim-prazo">
+              <option value="12">12 meses</option>
+              <option value="24">24 meses</option>
+              <option value="36">36 meses</option>
+              <option value="48" selected>48 meses</option>
+              <option value="60">60 meses</option>
+            </select>
+          </div>
+          <p id="erro-simulacao" class="erro"></p>
+          <button id="botao-calcular" class="botao">Calcular parcela</button>
+
+          <div id="resultado" class="resultado" hidden>
+            <p class="texto-suave">Parcela estimada</p>
+            <p id="valor-parcela" class="preco-grande"></p>
+            <p class="texto-suave">Total pago: <strong id="valor-total"></strong></p>
+            <button id="botao-solicitar" class="botao">Solicitar aprovação com estas condições</button>
+          </div>
+
+          <p class="aviso-legal">Taxa de referência: 1,49% ao mês. Os valores são apenas estimativas, sujeitas à aprovação de crédito e análise de CPF.</p>
+        </div>
+
+        <aside class="cartao cartao-destaque">
+          <h2>Como funciona</h2>
+          <ol class="lista-numerada">
+            <li>Escolha o carro, a entrada e o prazo.</li>
+            <li>Clique em "Solicitar aprovação": a simulação vai junto com seu pedido.</li>
+            <li>Nossa equipe envia para os bancos parceiros.</li>
+            <li>Crédito aprovado, você fecha negócio na loja.</li>
+          </ol>
+          <a href="avalie.html" class="botao botao-escuro">Avalie seu usado</a>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Carros intermediários, Premium, SUVs e sedãs com laudo e procedência.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a sáb., 8h às 18h</li>
+          <li>(62) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Setor Bueno, Goiânia - GO</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- A ordem importa: biblioteca e dados primeiro -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/financiamento.js"></script>
+</body>
+</html>

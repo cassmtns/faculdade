@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | McQueen Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+      <button id="botao-menu" class="botao-menu">☰</button>
+
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html" class="ativo">Contato</a></li>
+        </ul>
+        <div id="area-usuario" class="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html" class="botao">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="topo-pagina">
+      <div class="container">
+        <h1>Contato e localização</h1>
+        <p class="texto-suave">Tire dúvidas, agende um test-drive ou venha conhecer a loja.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container grade-2">
+        <div class="cartao">
+          <h2>Showroom</h2>
+          <p><strong>Endereço:</strong> Av. T-63, 1500, Setor Bueno, Goiânia - GO</p>
+          <p><strong>Horário:</strong> Segunda a sábado, das 8h às 18h</p>
+          <p><strong>Telefone:</strong> (62) 98002-8922</p>
+          <p><strong>E-mail:</strong> contato@mcqueenmotors.com.br</p>
+        </div>
+        <iframe class="mapa" title="Mapa da loja"
+          src="https://www.google.com/maps?q=Av.+T-63,+1500,+Setor+Bueno,+Goi%C3%A2nia+-+GO&output=embed"></iframe>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container cartao">
+        <h2>Envie uma mensagem</h2>
+        <form id="form-contato" class="formulario">
+          <div class="campo">
+            <label for="contato-nome">Nome completo</label>
+            <input type="text" id="contato-nome">
+          </div>
+          <div class="campo">
+            <label for="contato-email">E-mail</label>
+            <input type="text" id="contato-email">
+          </div>
+          <div class="campo campo-largo">
+            <label for="contato-assunto">Assunto</label>
+            <select id="contato-assunto">
+              <option value="">Selecione</option>
+              <option>Dúvida sobre um veículo</option>
+              <option>Agendar test-drive</option>
+              <option>Financiamento</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div class="campo campo-largo">
+            <label for="contato-mensagem">Mensagem</label>
+            <textarea id="contato-mensagem" rows="4"></textarea>
+          </div>
+          <p id="erro-contato" class="erro campo-largo"></p>
+          <button type="submit" class="botao">Enviar mensagem</button>
+        </form>
+        <p id="sucesso" class="sucesso" hidden>Mensagem enviada! Respondemos em até 1 dia útil.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Carros intermediários, Premium, SUVs e sedãs com laudo e procedência.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a sáb., 8h às 18h</li>
+          <li>(62) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Setor Bueno, Goiânia - GO</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- A ordem importa: biblioteca e dados primeiro -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/contato.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avalie seu Usado | McQueen Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+      <button id="botao-menu" class="botao-menu">☰</button>
+
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html" class="ativo">Avalie seu Usado</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <div id="area-usuario" class="area-usuario">
+          <a href="login.html" class="botao botao-escuro">Entrar</a>
+          <a href="login.html" class="botao">Cadastrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="topo-pagina">
+      <div class="container">
+        <h1>Avalie seu Usado</h1>
+        <p class="texto-suave">Informe os dados do seu carro e receba uma pré-avaliação para usar como entrada.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container grade-2">
+
+        <div class="cartao">
+          <h2>Dados do seu veículo</h2>
+          <form id="form-avaliacao" class="formulario">
+            <div class="campo">
+              <label for="av-marca">Marca</label>
+              <input type="text" id="av-marca" placeholder="Ex.: Honda">
+            </div>
+            <div class="campo">
+              <label for="av-modelo">Modelo</label>
+              <input type="text" id="av-modelo" placeholder="Ex.: Civic">
+            </div>
+            <div class="campo">
+              <label for="av-versao">Versão</label>
+              <input type="text" id="av-versao" placeholder="Ex.: Touring">
+            </div>
+            <div class="campo">
+              <label for="av-ano">Ano/modelo</label>
+              <input type="text" id="av-ano" inputmode="numeric" maxlength="4" placeholder="Ex.: 2022">
+            </div>
+            <div class="campo">
+              <label for="av-km">Quilometragem</label>
+              <input type="text" id="av-km" inputmode="numeric" placeholder="Ex.: 34000">
+            </div>
+            <div class="campo">
+              <label for="av-estado">Estado geral</label>
+              <select id="av-estado">
+                <option value="">Selecione</option>
+                <option>Excelente</option>
+                <option>Bom</option>
+                <option>Regular</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="av-placa">Placa (sem traço)</label>
+              <input type="text" id="av-placa" maxlength="7" placeholder="ABC1D23">
+            </div>
+            <p id="erro-avaliacao" class="erro campo-largo"></p>
+            <button type="submit" class="botao">Solicitar avaliação</button>
+          </form>
+          <p id="sucesso" class="sucesso" hidden>Avaliação enviada! Retornamos em até 1 dia útil.</p>
+        </div>
+
+        <aside class="cartao cartao-destaque">
+          <h2>O que avaliamos</h2>
+          <ul class="lista-check">
+            <li>Carroceria, pintura e interior</li>
+            <li>Revisões e quilometragem</li>
+            <li>Histórico da placa</li>
+            <li>Valor de mercado</li>
+          </ul>
+          <p class="texto-suave">Carros com mais de 10 anos ou mais de 150.000 km passam por uma avaliação especial.</p>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <a href="index.html" class="logo">McQueen<span>Motors</span></a>
+        <p>Carros intermediários, Premium, SUVs e sedãs com laudo e procedência.</p>
+      </div>
+      <div>
+        <h3>Mapa do site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="financiamento.html">Financiamento</a></li>
+          <li><a href="avalie.html">Avalie seu Usado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Seg. a sáb., 8h às 18h</li>
+          <li>(62) 98002-8922</li>
+          <li>contato@mcqueenmotors.com.br</li>
+          <li>Setor Bueno, Goiânia - GO</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- A ordem importa: biblioteca e dados primeiro -->
+  <script src="js/biblioteca.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/avalie.js"></script>
+</body>
+</html>

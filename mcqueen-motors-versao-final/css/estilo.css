@@ -1,0 +1,474 @@
+/* estilo.css - McQueen Motors
+   Feito "mobile-first": o CSS normal é para celular e,
+   no final, as media queries ajustam para telas maiores. */
+
+/* ---------- Cores (variáveis) ---------- */
+:root {
+  --fundo: #0e0e11;
+  --fundo-2: #141418;
+  --cartao: #1a1a1f;
+  --borda: #2a2a31;
+  --texto: #f4f4f5;
+  --texto-suave: #a1a1aa;
+  --vermelho: #e11d48;
+  --verde: #22c55e;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box; /* padding e borda ficam dentro da largura */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Garante que elementos com o atributo hidden fiquem escondidos */
+[hidden] {
+  display: none !important;
+}
+
+h1 { font-size: 2rem; line-height: 1.2; }
+h2 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+p { margin-bottom: 0.5rem; }
+
+.container {
+  max-width: 75rem;
+  margin: 0 auto; /* centraliza */
+  padding: 0 1.25rem;
+}
+
+.secao { padding: 3rem 0; }
+.secao-escura { background-color: var(--fundo-2); }
+.texto-suave { color: var(--texto-suave); }
+
+/* ---------- Grades (Grid) ---------- */
+.grade-2,
+.grade-3,
+.grade-4,
+.grade-carros {
+  display: grid;
+  grid-template-columns: 1fr; /* celular: 1 coluna */
+  gap: 1.25rem;
+}
+
+.cartao {
+  background-color: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cartao-destaque { border-color: var(--vermelho); }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  background-color: var(--vermelho);
+  color: white;
+  border: 1px solid var(--vermelho);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.botao-escuro {
+  background-color: var(--cartao);
+  border-color: var(--borda);
+}
+
+.botao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.grupo-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.botoes-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Cabeçalho e menu ---------- */
+.cabecalho {
+  position: sticky; /* fica preso no topo ao rolar */
+  top: 0;
+  z-index: 10;
+  background-color: var(--fundo);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.logo span { color: var(--vermelho); }
+
+.botao-menu {
+  background: none;
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  color: var(--texto);
+  font-size: 1.3rem;
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+}
+
+/* No celular o menu começa escondido. O JS coloca a classe "aberto". */
+.menu {
+  display: none;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+.menu.aberto { display: block; }
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--texto-suave);
+}
+
+.menu a.ativo { color: var(--texto); }
+
+.area-usuario {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.area-usuario a { color: white; padding: 0.7rem 1.2rem; }
+
+/* ---------- Home ---------- */
+.hero {
+  padding: 3rem 0;
+  background-color: var(--fundo-2);
+}
+
+.hero-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hero-imagem {
+  max-width: 26rem;
+  align-self: center;
+}
+
+.secao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.topo-pagina {
+  padding: 2.5rem 0;
+  background-color: var(--fundo-2);
+  border-bottom: 1px solid var(--borda);
+}
+
+blockquote cite { font-size: 0.85rem; }
+
+/* ---------- Card de carro ---------- */
+.card {
+  background-color: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  overflow: hidden; /* corta a foto nos cantos arredondados */
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover; /* preenche sem deformar */
+}
+
+.card-corpo { padding: 1rem; }
+
+.marca {
+  color: var(--vermelho);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.preco {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* ---------- Página do veículo ---------- */
+.layout-veiculo,
+.layout-estoque {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.foto-grande {
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+.preco-grande {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.selo {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--verde);
+  border-radius: 0.3rem;
+  color: var(--verde);
+}
+
+.ficha li,
+.lista-check li,
+.lista-conta li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.ficha span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.lista-check li::before {
+  content: "✓ ";
+  color: var(--verde);
+}
+
+.lista-conta .botao {
+  padding: 0.3rem 0.7rem;
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.aviso {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #f59e0b;
+  border-radius: 0.5rem;
+  color: #f59e0b;
+}
+
+/* ---------- Financiamento ---------- */
+.resultado {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+}
+
+.lista-numerada {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--texto-suave);
+}
+
+.aviso-legal {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Sobre e contato ---------- */
+.numero strong {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--vermelho);
+}
+
+.parceiros li {
+  text-align: center;
+  font-weight: 600;
+}
+
+.mapa {
+  width: 100%;
+  min-height: 18rem;
+  border: 0;
+  border-radius: 0.75rem;
+}
+
+/* ---------- Formulários ---------- */
+.formulario {
+  display: grid;
+  gap: 0 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.3rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  background-color: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  color: var(--texto);
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--vermelho); /* borda vermelha no campo selecionado */
+}
+
+.erro { color: #fb7185; }
+
+.sucesso {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--verde);
+  border-radius: 0.5rem;
+  color: var(--verde);
+}
+
+#ordem { width: auto; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding: 3rem 0;
+  background-color: #08080a;
+  border-top: 1px solid var(--borda);
+  font-size: 0.9rem;
+}
+
+.rodape-grade {
+  display: grid;
+  gap: 2rem;
+}
+
+.rodape p,
+.rodape li {
+  color: var(--texto-suave);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Tablet (a partir de 640px) ---------- */
+@media (min-width: 40rem) {
+  .grade-2,
+  .grade-carros,
+  .grade-4,
+  .formulario,
+  .rodape-grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .campo-largo { grid-column: 1 / 3; } /* ocupa as 2 colunas */
+}
+
+/* ---------- Computador (a partir de 1024px) ---------- */
+@media (min-width: 64rem) {
+  h1 { font-size: 2.8rem; }
+
+  .botao-menu { display: none; }
+
+  .menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: auto;
+    flex: 1;
+    padding-top: 0;
+    margin-left: 2rem;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0 auto;
+  }
+
+  .menu a.ativo { border-bottom: 2px solid var(--vermelho); }
+
+  .area-usuario { margin-top: 0; }
+
+  .hero-conteudo {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .grade-carros,
+  .grade-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .rodape-grade { grid-template-columns: 2fr 1fr 1fr; }
+
+  .layout-estoque { grid-template-columns: 16rem 1fr; }
+  .grade-estoque { grid-template-columns: repeat(3, 1fr); }
+  .layout-veiculo { grid-template-columns: 1.4fr 1fr; }
+}
